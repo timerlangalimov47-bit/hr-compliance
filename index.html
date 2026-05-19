@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR-Compliance — правовая поддержка работодателя | Безопасное увольнение</title>
+<meta name="description" content="Цифровой сервис правовой поддержки работодателя. Диагностика правомерности увольнения, шаблоны документов, чек-листы по ТК РФ.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #1E2761;
+  --primary-light: #2D3B7E;
+  --accent: #C9A961;
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --text: #1A1A2E;
+  --text-muted: #5C5C70;
+  --border: #E4E4E0;
+  --danger: #B23A48;
+  --success: #2D6A4F;
+  --warning: #C77F00;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+}
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+header {
+  background: var(--primary);
+  color: white;
+  padding: 16px 0;
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+.logo span { color: var(--accent); }
+nav ul { list-style: none; display: flex; gap: 28px; }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+nav a:hover { opacity: 1; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  padding: 80px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: radial-gradient(circle at 70% 30%, rgba(201, 169, 97, 0.15) 0%, transparent 50%);
+}
+.hero-content { position: relative; max-width: 720px; }
+.hero h1 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 18px; opacity: 0.92; margin-bottom: 32px; max-width: 620px; }
+.hero-stats { display: flex; gap: 40px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.15); }
+.stat-num { font-size: 32px; font-weight: 700; color: var(--accent); display: block; }
+.stat-label { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--accent);
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(201,169,97,0.3); }
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  margin-left: 12px;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+/* Sections */
+section { padding: 72px 0; }
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 17px;
+  margin-bottom: 48px;
+  max-width: 680px;
+}
+
+/* Problem cards */
+.problems { background: var(--surface); }
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.problem-card {
+  padding: 28px;
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+.problem-num {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.problem-card h3 { font-size: 18px; margin: 8px 0 12px; font-weight: 600; }
+.problem-card p { color: var(--text-muted); font-size: 14px; }
+
+/* Diagnostic */
+.diagnostic { background: var(--bg); }
+.diag-box {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 48px;
+  box-shadow: 0 4px 24px rgba(30,39,97,0.06);
+  border: 1px solid var(--border);
+  max-width: 820px;
+  margin: 0 auto;
+}
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0;
+  transition: width 0.4s;
+}
+.q-counter {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.q-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.q-help { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+.q-options { display: flex; flex-direction: column; gap: 12px; }
+.q-option {
+  padding: 16px 20px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 15px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+}
+.q-option:hover {
+  border-color: var(--primary);
+  background: white;
+  transform: translateX(2px);
+}
+.q-option .option-hint {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.diag-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  text-decoration: underline;
+}
+.btn-link:hover { color: var(--primary); }
+.btn-link:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: none; }
+
+/* Result */
+.result-header {
+  padding: 28px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+}
+.result-header.ok { background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%); color: white; }
+.result-header.warn { background: linear-gradient(135deg, #C77F00 0%, #9A4F00 100%); color: white; }
+.result-header.danger { background: linear-gradient(135deg, #B23A48 0%, #7A2530 100%); color: white; }
+.result-status {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.result-title { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.result-article {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.result-section { margin-bottom: 36px; }
+.result-section h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.result-section h3::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: var(--accent);
+  display: inline-block;
+}
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist .step-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+.checklist .step-content { flex: 1; }
+.checklist .step-title { font-weight: 600; margin-bottom: 2px; }
+.checklist .step-detail { color: var(--text-muted); font-size: 14px; }
+.checklist .step-deadline {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  background: #FFF4E5;
+  color: #9A4F00;
+  font-size: 12px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.doc-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.15s;
+}
+.doc-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.doc-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.doc-info { flex: 1; min-width: 0; }
+.doc-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.doc-meta { font-size: 12px; color: var(--text-muted); }
+.risks {
+  background: #FFF4E5;
+  border-left: 3px solid var(--warning);
+  padding: 20px 24px;
+  border-radius: 0 6px 6px 0;
+}
+.risks h4 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: #9A4F00;
+  font-weight: 700;
+}
+.risks ul { list-style: none; }
+.risks li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.risks li::before {
+  content: '⚠';
+  position: absolute;
+  left: 0;
+  color: var(--warning);
+}
+.result-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: white; }
+
+/* Knowledge base */
+.kb { background: var(--surface); }
+.kb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.kb-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg);
+}
+.kb-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+.kb-card .kb-article-num {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.kb-card h3 { font-size: 17px; margin: 8px 0 12px; font-weight: 600; line-height: 1.3; }
+.kb-card p { font-size: 14px; color: var(--text-muted); }
+
+/* Footer */
+footer {
+  background: #14193F;
+  color: white;
+  padding: 48px 0 24px;
+  margin-top: 60px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 32px;
+}
+.footer-grid h4 { font-size: 14px; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+.footer-grid p { font-size: 14px; opacity: 0.7; line-height: 1.7; }
+.footer-grid ul { list-style: none; }
+.footer-grid li { margin-bottom: 8px; }
+.footer-grid a { color: white; opacity: 0.7; text-decoration: none; font-size: 14px; }
+.footer-grid a:hover { opacity: 1; }
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,25,63,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: white;
+  border-radius: 8px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 36px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-close:hover { background: var(--bg); }
+.modal h2 { font-size: 24px; margin-bottom: 16px; padding-right: 40px; }
+.modal h3 { font-size: 17px; margin: 20px 0 8px; color: var(--primary); }
+.modal p, .modal li { font-size: 15px; line-height: 1.7; margin-bottom: 8px; }
+.modal ul, .modal ol { margin-left: 24px; margin-bottom: 12px; }
+
+.disclaimer {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 16px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 32px;
+  line-height: 1.6;
+}
+.disclaimer strong { color: var(--text); }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 32px; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+  .problems-grid, .kb-grid { grid-template-columns: 1fr; }
+  .docs-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .diag-box { padding: 28px 20px; }
+  nav ul { gap: 16px; font-size: 13px; }
+  .section-title { font-size: 26px; }
+  section { padding: 48px 0; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">HR<span>·</span>Compliance</div>
+    <nav>
+      <ul>
+        <li><a href="#problem">Проблема</a></li>
+        <li><a href="#diagnostic">Диагностика</a></li>
+        <li><a href="#kb">База знаний</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <h1>Увольняйте работников <span>без судебных рисков</span></h1>
+    <p>Бесплатный сервис правовой поддержки работодателя. Отвечаете на 5–7 вопросов о ситуации — получаете корректное основание по ТК РФ, пошаговый алгоритм оформления и пакет шаблонов документов.</p>
+    <a href="#diagnostic" class="btn">Запустить диагностику</a>
+    <a href="#problem" class="btn btn-secondary">Узнать больше</a>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">~50%</span>
+        <span class="stat-label">Споров об увольнении<br>проигрывают работодатели</span>
+      </div>
+      <div>
+        <span class="stat-num">100 000 ₽</span>
+        <span class="stat-label">Максимальный штраф<br>по ст. 5.27 КоАП РФ</span>
+      </div>
+      <div>
+        <span class="stat-num">3 ветви</span>
+        <span class="stat-label">Покрыто оснований<br>увольнения по ТК РФ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problems" id="problem">
+  <div class="container">
+    <h2 class="section-title">Что не так с увольнениями в малом бизнесе</h2>
+    <p class="section-subtitle">У 70% ИП и ООО до 50 сотрудников нет штатного юриста. Решения принимает директор или HR-менеджер — часто по образцам из интернета. Цена ошибки — суд, восстановление работника, штраф ГИТ.</p>
+    <div class="problems-grid">
+      <div class="problem-card">
+        <div class="problem-num">01 — НЕВЕРНОЕ ОСНОВАНИЕ</div>
+        <h3>Путают статьи и пункты ТК</h3>
+        <p>Уволили «за прогул», а в табеле — не отмечено отсутствие. Уволили «по сокращению» без уведомления за 2 месяца. Суд восстанавливает.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02 — НАРУШЕНА ПРОЦЕДУРА</div>
+        <h3>Пропущены обязательные этапы</h3>
+        <p>Не запросили объяснения, не составили акт, не учли мнение профсоюза, не выдали трудовую книжку в день увольнения.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03 — НЕТ ДОКУМЕНТОВ</div>
+        <h3>Решение есть, доказательств — нет</h3>
+        <p>В суде работодатель обязан доказать законность увольнения (ст. 56 ГПК РФ). Без актов, объяснительных и приказов — позиции нет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diagnostic" id="diagnostic">
+  <div class="container">
+    <h2 class="section-title">Диагностика правомерности увольнения</h2>
+    <p class="section-subtitle">Ответьте на несколько вопросов о вашей ситуации. Сервис определит подходящее основание из ТК РФ, обязательные этапы оформления, риски и подберёт шаблоны документов.</p>
+
+    <div class="diag-box" id="diag-box">
+      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+      <div id="question-area"></div>
+      <div class="diag-nav">
+        <button class="btn-link" id="btn-back" onclick="goBack()">← Назад</button>
+        <button class="btn-link" id="btn-restart" onclick="restart()">Начать заново</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kb" id="kb">
+  <div class="container">
+    <h2 class="section-title">База знаний</h2>
+    <p class="section-subtitle">Краткие справочные материалы по основаниям увольнения и обязательным процедурам.</p>
+    <div class="kb-grid">
+      <div class="kb-card" onclick="openArticle('art1')">
+        <div class="kb-article-num">СТ. 80 ТК РФ</div>
+        <h3>Увольнение по собственному желанию</h3>
+        <p>Заявление, срок предупреждения, право на отзыв, окончательный расчёт.</p>
+      </div>
+      <div class="kb-card" onclick="openArticle('art2')">
+        <div class="kb-article-num">СТ. 81 ТК РФ</div>
+        <h3>Увольнение за прогул</h3>
+        <p>Что считается прогулом, фиксация, объяснения, дисциплинарная процедура.</p>
+      </div>
+      <div class="kb-card" onclick="openArticle('art3')">
+        <div class="kb-article-num">СТ. 78 ТК РФ</div>
+        <h3>Расторжение по соглашению сторон</h3>
+        <p>Преимущества для работодателя, форма соглашения, компенсации, риски.</p>
+      </div>
+      <div class="kb-card" onclick="openArticle('art4')">
+        <div class="kb-article-num">СТ. 84.1 ТК РФ</div>
+        <h3>Общий порядок оформления</h3>
+        <p>Приказ, запись в трудовой, выдача документов, окончательный расчёт.</p>
+      </div>
+      <div class="kb-card" onclick="openArticle('art5')">
+        <div class="kb-article-num">СТ. 5.27 КоАП</div>
+        <h3>Ответственность работодателя</h3>
+        <p>Штрафы за нарушение трудового законодательства, размеры, кто привлекается.</p>
+      </div>
+      <div class="kb-card" onclick="openArticle('art6')">
+        <div class="kb-article-num">СТ. 392 ТК РФ</div>
+        <h3>Сроки обращения работника в суд</h3>
+        <p>1 месяц на оспаривание увольнения, риски пропуска срока для работодателя.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom: 16px;">HR<span style="color:var(--accent)">·</span>Compliance</div>
+        <p>Студенческий учебный проект в рамках курса «Цифровая юриспруденция», Казанский федеральный университет, юридический факультет.</p>
+        <p style="margin-top:12px; font-size:13px;">Команда: Тимерлан Галимов (Product Owner, юрист-методолог) и партнёры по проекту.</p>
+      </div>
+      <div>
+        <h4>Правовая информация</h4>
+        <ul>
+          <li><a href="#" onclick="openLegal('privacy'); return false;">Политика обработки ПДн</a></li>
+          <li><a href="#" onclick="openLegal('consent'); return false;">Согласие на обработку ПДн</a></li>
+          <li><a href="#" onclick="openLegal('terms'); return false;">Пользовательское соглашение</a></li>
+          <li><a href="#" onclick="openLegal('disclaimer'); return false;">Дисклеймер</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="mailto:hr-compliance@kpfu.ru">hr-compliance@kpfu.ru</a></li>
+          <li><a href="#">Telegram-канал проекта</a></li>
+          <li><a href="#">GitHub репозиторий</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HR-Compliance. Учебный проект КФУ.</span>
+      <span>Не является юридической помощью. Сервис носит информационный характер.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ====================== ДЕРЕВО РЕШЕНИЙ ======================
+const tree = {
+  start: {
+    counter: 'Шаг 1 из 5',
+    progress: 20,
+    title: 'Кто инициатор увольнения?',
+    help: 'Это определяет, какая глава ТК РФ применима.',
+    options: [
+      { text: 'Работник — подал заявление', hint: 'Гл. 13, ст. 80 ТК РФ', next: 'worker_init' },
+      { text: 'Работодатель — мы хотим уволить', hint: 'Гл. 13, ст. 81 ТК РФ', next: 'employer_init' },
+      { text: 'Обоюдная инициатива — договариваемся', hint: 'Гл. 13, ст. 78 ТК РФ', next: 'mutual_init' },
+    ]
+  },
+  // === ВЕТКА 1: По собственному ===
+  worker_init: {
+    counter: 'Шаг 2 из 4',
+    progress: 50,
+    title: 'Получено письменное заявление от работника?',
+    help: 'Устное волеизъявление недостаточно. Заявление — обязательная форма по ст. 80 ТК РФ.',
+    options: [
+      { text: 'Да, заявление есть на бумаге', next: 'worker_q3' },
+      { text: 'Нет, только устная договорённость', next: 'worker_no_app' },
+    ]
+  },
+  worker_no_app: {
+    counter: 'Шаг 3 из 4',
+    progress: 75,
+    title: 'Что делать в этом случае',
+    help: '',
+    options: [
+      { text: 'Понятно — посмотреть результат', next: 'result_worker_no_app' },
+    ]
+  },
+  worker_q3: {
+    counter: 'Шаг 3 из 4',
+    progress: 75,
+    title: 'Сколько дней до планируемой даты увольнения?',
+    help: 'По общему правилу — 14 календарных дней с даты получения заявления (ст. 80 ТК РФ). Исключения: испытательный срок (3 дня), руководитель (1 месяц), сезонные работы (3 дня).',
+    options: [
+      { text: '14 дней или больше', hint: 'Стандартная процедура', next: 'result_worker_ok' },
+      { text: 'Меньше 14 дней — по соглашению с работником', hint: 'Если работодатель согласен', next: 'result_worker_short' },
+      { text: 'Работник просит уволить день в день, без отработки', hint: 'Только при наличии уважительных причин', next: 'result_worker_immediate' },
+    ]
+  },
+  // === ВЕТКА 2: По соглашению сторон ===
+  mutual_init: {
+    counter: 'Шаг 2 из 3',
+    progress: 66,
+    title: 'Согласованы условия с работником?',
+    help: 'Соглашение сторон требует обоюдного волеизъявления и фиксации условий в письменном соглашении.',
+    options: [
+      { text: 'Да — есть устная договорённость по условиям', next: 'mutual_q3' },
+      { text: 'Нет — работник пока не согласен', next: 'result_mutual_no_agreement' },
+    ]
+  },
+  mutual_q3: {
+    counter: 'Шаг 3 из 3',
+    progress: 100,
+    title: 'Предусмотрена компенсация (выходное пособие)?',
+    help: 'Компенсация при увольнении по соглашению сторон не обязательна, но часто используется как стимул. Размер устанавливается сторонами.',
+    options: [
+      { text: 'Да — указали размер в соглашении', next: 'result_mutual_with_comp' },
+      { text: 'Нет — без компенсации', next: 'result_mutual_no_comp' },
+    ]
+  },
+  // === ВЕТКА 3: По инициативе работодателя ===
+  employer_init: {
+    counter: 'Шаг 2 из 6',
+    progress: 33,
+    title: 'Какое основание планируете применить?',
+    help: 'Ст. 81 ТК РФ содержит закрытый перечень оснований. Выбор основания определяет всю процедуру.',
+    options: [
+      { text: 'Прогул (отсутствие > 4 ч. подряд)', hint: 'пп. «а» п. 6 ч. 1 ст. 81', next: 'absence_q1' },
+      { text: 'Сокращение численности/штата', hint: 'п. 2 ч. 1 ст. 81', next: 'result_layoff_preview' },
+      { text: 'Неоднократное неисполнение обязанностей', hint: 'п. 5 ч. 1 ст. 81', next: 'result_repeated_preview' },
+      { text: 'Появление в опьянении', hint: 'пп. «б» п. 6 ч. 1 ст. 81', next: 'result_alcohol_preview' },
+    ]
+  },
+  // === Подветка: прогул ===
+  absence_q1: {
+    counter: 'Шаг 3 из 6',
+    progress: 50,
+    title: 'Сколько времени отсутствовал работник?',
+    help: 'Прогул — это отсутствие на рабочем месте без уважительных причин более 4 часов подряд в течение рабочего дня (пп. «а» п. 6 ч. 1 ст. 81 ТК РФ).',
+    options: [
+      { text: 'Более 4 часов подряд или весь рабочий день', next: 'absence_q2' },
+      { text: 'Менее 4 часов подряд', hint: 'Это не прогул', next: 'result_absence_short' },
+    ]
+  },
+  absence_q2: {
+    counter: 'Шаг 4 из 6',
+    progress: 66,
+    title: 'Установлена причина отсутствия?',
+    help: 'До применения взыскания работодатель обязан выяснить причину. Болезнь, ЧП, повестка в суд — уважительные причины.',
+    options: [
+      { text: 'Причина неуважительная или работник не объяснил', next: 'absence_q3' },
+      { text: 'Уважительная (больничный, повестка, ЧП)', next: 'result_absence_valid' },
+      { text: 'Ещё не выяснили', next: 'result_absence_need_check' },
+    ]
+  },
+  absence_q3: {
+    counter: 'Шаг 5 из 6',
+    progress: 83,
+    title: 'Зафиксировано ли отсутствие документально?',
+    help: 'Должен быть составлен акт об отсутствии на рабочем месте за подписями минимум двух свидетелей (коллег) и подтверждение в табеле учёта рабочего времени.',
+    options: [
+      { text: 'Есть акт + табель + докладная записка', next: 'absence_q4' },
+      { text: 'Только устные показания / частичная фиксация', next: 'result_absence_no_proof' },
+    ]
+  },
+  absence_q4: {
+    counter: 'Шаг 6 из 6',
+    progress: 100,
+    title: 'Запрошены ли письменные объяснения работника?',
+    help: 'Ст. 193 ТК РФ обязывает запросить объяснение до применения взыскания. Срок дачи объяснения — 2 рабочих дня. Если не дал — составляется акт об отказе.',
+    options: [
+      { text: 'Да — есть требование и объяснение (или акт об отказе)', next: 'result_absence_ok' },
+      { text: 'Нет — пока не запрашивали', next: 'result_absence_need_explain' },
+    ]
+  },
+
+  // ===================== РЕЗУЛЬТАТЫ =====================
+  result_worker_ok: {
+    type: 'result',
+    status: 'ok',
+    statusLabel: 'Увольнение правомерно',
+    title: 'Стандартная процедура по собственному желанию',
+    article: 'п. 3 ч. 1 ст. 77, ст. 80 ТК РФ',
+    intro: 'Работник вправе расторгнуть трудовой договор, предупредив работодателя в письменной форме не позднее чем за две недели. Это стандартная ситуация — следуйте алгоритму, и риски минимальны.',
+    steps: [
+      { title: 'Принять заявление и зарегистрировать', detail: 'Поставить отметку о получении с датой. С этой даты отсчитывается 14-дневный срок.', deadline: 'День получения' },
+      { title: 'Согласовать дату увольнения', detail: 'По общему правилу — 14-й календарный день. Можно раньше — по соглашению сторон.', deadline: 'В течение 14 дней' },
+      { title: 'Подготовить приказ Т-8 об увольнении', detail: 'Указать основание: «по инициативе работника, п. 3 ч. 1 ст. 77 ТК РФ».', deadline: 'За 1–3 дня до увольнения' },
+      { title: 'Ознакомить работника с приказом под подпись', detail: 'При отказе — составить акт об отказе от ознакомления.', deadline: 'День увольнения' },
+      { title: 'Внести запись в трудовую книжку / СТД-Р', detail: 'Формулировка: «Уволен по инициативе работника, пункт 3 части первой статьи 77 ТК РФ».', deadline: 'День увольнения' },
+      { title: 'Произвести окончательный расчёт', detail: 'Зарплата + компенсация за неиспользованный отпуск + иные выплаты (ст. 140 ТК РФ).', deadline: 'День увольнения' },
+      { title: 'Выдать документы', detail: 'Трудовая книжка / СТД-Р, справка о доходах, СЗВ-СТАЖ, расчётный листок.', deadline: 'День увольнения' },
+    ],
+    documents: [
+      { name: 'Заявление работника об увольнении', meta: 'Хранится в личном деле', type: 'DOCX' },
+      { name: 'Приказ об увольнении (форма Т-8)', meta: 'Шаблон с заполнением', type: 'DOCX' },
+      { name: 'Записка-расчёт (форма Т-61)', meta: 'Для бухгалтерии', type: 'DOCX' },
+      { name: 'Чек-лист «День увольнения»', meta: 'Контрольная карточка', type: 'PDF' },
+    ],
+    risks: [
+      'Работник вправе отозвать заявление в любой день до истечения 14 дней (ст. 80 ТК РФ). Исключение — если уже приглашён работник в порядке перевода.',
+      'Нарушение сроков выплаты расчёта влечёт компенсацию по ст. 236 ТК РФ + штраф по ст. 5.27 КоАП.',
+      'Невыдача трудовой книжки в день увольнения = материальная ответственность за весь период задержки (ст. 234 ТК РФ).',
+    ]
+  },
+  result_worker_short: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Допустимо при соблюдении условий',
+    title: 'Увольнение раньше 14 дней по соглашению',
+    article: 'ст. 80 ТК РФ',
+    intro: 'Стороны вправе договориться об увольнении до истечения двухнедельного срока. Согласие работодателя должно быть явно выражено и желательно зафиксировано письменно.',
+    steps: [
+      { title: 'Зафиксировать согласие сокращения срока', detail: 'Поставить визу на заявлении работника или подписать дополнительное соглашение.', deadline: 'Сразу' },
+      { title: 'Подготовить и подписать приказ Т-8', detail: 'Указать согласованную дату увольнения.', deadline: 'До даты увольнения' },
+      { title: 'Ознакомить работника с приказом', detail: 'Подпись работника об ознакомлении обязательна.', deadline: 'День увольнения' },
+      { title: 'Внести запись в трудовую и провести расчёт', detail: 'Полный окончательный расчёт + выдача документов в день увольнения.', deadline: 'День увольнения' },
+    ],
+    documents: [
+      { name: 'Заявление работника с просьбой об увольнении', meta: 'С визой работодателя', type: 'DOCX' },
+      { name: 'Приказ об увольнении (форма Т-8)', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Записка-расчёт (форма Т-61)', meta: 'Для бухгалтерии', type: 'DOCX' },
+    ],
+    risks: [
+      'Если согласие на сокращение срока документально не зафиксировано — работник может оспорить увольнение и требовать восстановления.',
+      'Сокращение срока — право, а не обязанность работодателя.',
+    ]
+  },
+  result_worker_immediate: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Возможно при наличии оснований',
+    title: 'Увольнение в день подачи заявления',
+    article: 'ч. 3 ст. 80 ТК РФ',
+    intro: 'Работодатель обязан расторгнуть договор в указанный работником срок в случаях: невозможность продолжения работы (зачисление в образовательную организацию, выход на пенсию и т.п.), либо при установленном нарушении работодателем трудового законодательства.',
+    steps: [
+      { title: 'Проверить основание для немедленного увольнения', detail: 'Зачисление на учёбу, пенсия, переезд супруга-военнослужащего и т.д. — основания должны быть подтверждены документально.', deadline: 'До оформления' },
+      { title: 'Получить от работника копии подтверждающих документов', detail: 'Например, справка из вуза, удостоверение пенсионера, выписка из приказа о переводе супруга.', deadline: 'До оформления' },
+      { title: 'Указать в заявлении и приказе ссылку на ч. 3 ст. 80 ТК РФ', detail: 'Это критично для отчётности и в случае проверки ГИТ.', deadline: 'День увольнения' },
+      { title: 'Стандартное оформление: приказ, запись в трудовой, расчёт', detail: 'Все обязательные действия — в день увольнения.', deadline: 'День увольнения' },
+    ],
+    documents: [
+      { name: 'Заявление работника со ссылкой на ч. 3 ст. 80', meta: 'С приложением подтверждений', type: 'DOCX' },
+      { name: 'Приказ об увольнении (форма Т-8)', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Записка-расчёт (форма Т-61)', meta: 'Для бухгалтерии', type: 'DOCX' },
+    ],
+    risks: [
+      'При отсутствии документального подтверждения основания работодатель несёт риски: при обжаловании работнику могут отказать в восстановлении, но ГИТ может оштрафовать за нарушение порядка.',
+      'Если работник передумает в день увольнения, отозвать заявление он не сможет (срок предупреждения уже истёк).',
+    ]
+  },
+  result_worker_no_app: {
+    type: 'result',
+    status: 'danger',
+    statusLabel: 'Увольнение неправомерно',
+    title: 'Без письменного заявления увольнение невозможно',
+    article: 'ст. 80 ТК РФ',
+    intro: 'Устное волеизъявление работника не является основанием для увольнения по собственному желанию. Любое увольнение без письменного заявления будет признано судом незаконным.',
+    steps: [
+      { title: 'Запросить у работника письменное заявление', detail: 'Только заявление в свободной форме на имя работодателя с подписью и датой запускает процедуру.', deadline: 'До оформления увольнения' },
+      { title: 'Если работник отказывается писать', detail: 'Увольнение по собственному желанию невозможно. Рассмотрите альтернативы: соглашение сторон (ст. 78) или, при наличии оснований, инициативу работодателя (ст. 81).', deadline: '—' },
+    ],
+    documents: [
+      { name: 'Шаблон заявления для работника', meta: 'Образец для передачи', type: 'DOCX' },
+    ],
+    risks: [
+      'Увольнение «по собственному желанию» без заявления = автоматическое восстановление работника судом + оплата вынужденного прогула + моральный вред.',
+      'Штраф по ст. 5.27 КоАП РФ: до 50 000 ₽ на юрлицо, до 5 000 ₽ на должностное лицо. При повторном — до 70 000 ₽ и дисквалификация.',
+    ]
+  },
+  result_mutual_with_comp: {
+    type: 'result',
+    status: 'ok',
+    statusLabel: 'Оптимальный вариант',
+    title: 'Расторжение по соглашению сторон с компенсацией',
+    article: 'п. 1 ч. 1 ст. 77, ст. 78 ТК РФ',
+    intro: 'Самый безопасный для работодателя вариант: оспорить такое увольнение в суде крайне сложно (работник добровольно подписал). Компенсация служит подтверждением обоюдного характера договорённости.',
+    steps: [
+      { title: 'Согласовать условия с работником устно', detail: 'Дата увольнения, размер компенсации, формулировка основания, передача дел.', deadline: 'Заранее' },
+      { title: 'Подписать соглашение о расторжении в 2 экземплярах', detail: 'Один — работнику под подпись о получении, второй — в личное дело.', deadline: 'До даты увольнения' },
+      { title: 'Подготовить приказ Т-8', detail: 'Основание: «соглашение сторон, п. 1 ч. 1 ст. 77 ТК РФ» + реквизиты соглашения.', deadline: 'За 1 день' },
+      { title: 'Ознакомить работника с приказом под подпись', detail: 'Стандартная процедура ознакомления.', deadline: 'День увольнения' },
+      { title: 'Внести запись в трудовую', detail: 'Формулировка: «Трудовой договор расторгнут по соглашению сторон, пункт 1 части первой статьи 77 ТК РФ».', deadline: 'День увольнения' },
+      { title: 'Произвести окончательный расчёт включая компенсацию', detail: 'Зарплата + компенсация за неиспользованный отпуск + компенсация по соглашению.', deadline: 'День увольнения' },
+    ],
+    documents: [
+      { name: 'Соглашение о расторжении трудового договора', meta: 'Ключевой документ', type: 'DOCX' },
+      { name: 'Приказ об увольнении (форма Т-8)', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Записка-расчёт (форма Т-61)', meta: 'Для бухгалтерии', type: 'DOCX' },
+      { name: 'Чек-лист «День увольнения»', meta: 'Контрольная карточка', type: 'PDF' },
+    ],
+    risks: [
+      'Компенсация при увольнении по соглашению сторон облагается НДФЛ и страховыми взносами в части, превышающей 3-кратный (для Крайнего Севера — 6-кратный) среднемесячный заработок (ст. 217 НК РФ).',
+      'Беременная работница вправе отозвать своё согласие на расторжение — практика ВС РФ (определение № 18-КГ16-45). Учитывайте при оформлении.',
+    ]
+  },
+  result_mutual_no_comp: {
+    type: 'result',
+    status: 'ok',
+    statusLabel: 'Допустимо',
+    title: 'Соглашение сторон без компенсации',
+    article: 'п. 1 ч. 1 ст. 77, ст. 78 ТК РФ',
+    intro: 'Закон не обязывает выплачивать компенсацию по соглашению сторон. Однако без неё повышается риск, что работник позднее заявит о принуждении и попытается оспорить увольнение.',
+    steps: [
+      { title: 'Подписать соглашение о расторжении в 2 экземплярах', detail: 'Указать дату увольнения и основание. Прописать пункт «иных взаимных претензий стороны не имеют».', deadline: 'До даты увольнения' },
+      { title: 'Подготовить приказ Т-8', detail: 'Со ссылкой на п. 1 ч. 1 ст. 77 ТК РФ.', deadline: 'За 1 день' },
+      { title: 'Стандартные этапы оформления', detail: 'Ознакомление с приказом, запись в трудовой, расчёт, выдача документов.', deadline: 'День увольнения' },
+    ],
+    documents: [
+      { name: 'Соглашение о расторжении (без компенсации)', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Приказ об увольнении (форма Т-8)', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Записка-расчёт (форма Т-61)', meta: 'Для бухгалтерии', type: 'DOCX' },
+    ],
+    risks: [
+      'Повышенный риск оспаривания: работник может заявить о давлении/принуждении. Желательно иметь свидетелей переговоров.',
+      'Особый порядок для отдельных категорий: беременные, единственный кормилец, многодетный родитель — требуют дополнительной осмотрительности.',
+    ]
+  },
+  result_mutual_no_agreement: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Нет основания для увольнения',
+    title: 'Соглашение сторон требует обоюдного волеизъявления',
+    article: 'ст. 78 ТК РФ',
+    intro: 'Если работник не согласен — основание «соглашение сторон» применить нельзя. Принуждение к увольнению является нарушением и может квалифицироваться как принудительный труд (ст. 4 ТК РФ).',
+    steps: [
+      { title: 'Продолжить переговоры', detail: 'Возможные стимулы: компенсация, гибкий срок увольнения, рекомендательное письмо.', deadline: '—' },
+      { title: 'Если договориться не удаётся — рассмотреть альтернативы', detail: 'При наличии оснований — увольнение по ст. 81 ТК (требует строгого соблюдения процедуры). Иначе — оставить ситуацию как есть.', deadline: '—' },
+    ],
+    documents: [],
+    risks: [
+      'Принуждение к увольнению — основание для восстановления + компенсации морального вреда. Любые угрозы, прессинг — недопустимы.',
+      'Аудиозапись переговоров со стороны работника может быть использована против работодателя.',
+    ]
+  },
+  result_absence_ok: {
+    type: 'result',
+    status: 'ok',
+    statusLabel: 'Увольнение правомерно при полном пакете',
+    title: 'Увольнение за прогул — процедура соблюдена',
+    article: 'пп. «а» п. 6 ч. 1 ст. 81 ТК РФ',
+    intro: 'Прогул — однократное грубое нарушение трудовых обязанностей, дающее право работодателю на увольнение. Процедура требует строгого соблюдения порядка ст. 192–193 ТК РФ. При наличии всех документов риски минимальны.',
+    steps: [
+      { title: 'Зафиксировать факт отсутствия', detail: 'Акт об отсутствии на рабочем месте за подписями 2+ свидетелей. Отметка «НН» в табеле учёта рабочего времени.', deadline: 'В день отсутствия' },
+      { title: 'Подготовить докладную записку руководителю', detail: 'От непосредственного начальника на имя руководителя организации.', deadline: 'В день отсутствия' },
+      { title: 'Запросить письменные объяснения', detail: 'Письменное требование, вручённое под подпись (или направленное почтой). Срок дачи объяснения — 2 рабочих дня.', deadline: 'После выхода работника' },
+      { title: 'Получить объяснение или составить акт об отказе', detail: 'Если объяснение не предоставлено в течение 2 рабочих дней — составить акт за подписями свидетелей.', deadline: 'Через 2 рабочих дня' },
+      { title: 'Оценить уважительность причины', detail: 'Если причина уважительная — увольнение невозможно. Если нет — продолжить процедуру.', deadline: 'Сразу после получения объяснений' },
+      { title: 'Соблюсти сроки применения взыскания', detail: 'Не позднее 1 месяца со дня обнаружения проступка и не позднее 6 месяцев со дня совершения (ст. 193 ТК РФ).', deadline: 'В пределах сроков' },
+      { title: 'Издать приказ об увольнении (Т-8)', detail: 'Основание: «прогул, подпункт «а» пункта 6 части 1 статьи 81 ТК РФ». Документы-основания: акт, объяснение, докладная.', deadline: '—' },
+      { title: 'Ознакомить работника с приказом', detail: 'В течение 3 рабочих дней под подпись. При отказе — акт.', deadline: 'В течение 3 дней' },
+      { title: 'Внести запись в трудовую и провести расчёт', detail: 'Стандартные действия в день увольнения.', deadline: 'День увольнения' },
+    ],
+    documents: [
+      { name: 'Акт об отсутствии на рабочем месте', meta: 'Подписи 2+ свидетелей', type: 'DOCX' },
+      { name: 'Докладная записка', meta: 'От непосредственного руководителя', type: 'DOCX' },
+      { name: 'Требование о предоставлении объяснений', meta: 'Вручается под подпись', type: 'DOCX' },
+      { name: 'Акт об отказе от дачи объяснений', meta: 'Если работник не дал объяснений', type: 'DOCX' },
+      { name: 'Приказ об увольнении (форма Т-8)', meta: 'Со ссылкой на документы-основания', type: 'DOCX' },
+      { name: 'Чек-лист «Увольнение за прогул»', meta: 'Контрольная карточка', type: 'PDF' },
+    ],
+    risks: [
+      'Несоблюдение 2-дневного срока для объяснений = автоматическая отмена приказа судом.',
+      'Если работник не появился — увольнение возможно только после установления причин (нельзя уволить «заочно», работник может быть на больничном).',
+      'Беременную работницу уволить за прогул нельзя (ч. 1 ст. 261 ТК РФ).',
+      'Привлечение к дисциплинарной ответственности возможно только один раз за один проступок. Уже объявленный выговор за этот прогул исключает увольнение за него.',
+      'Срок исковой давности для работника — 1 месяц со дня вручения приказа об увольнении (ст. 392 ТК РФ).',
+    ]
+  },
+  result_absence_short: {
+    type: 'result',
+    status: 'danger',
+    statusLabel: 'Не является прогулом',
+    title: 'Отсутствие менее 4 часов — не прогул',
+    article: 'пп. «а» п. 6 ч. 1 ст. 81 ТК РФ',
+    intro: 'Закон чётко определяет прогул как отсутствие на рабочем месте без уважительных причин более 4 часов подряд в течение рабочего дня. Опоздание или отлучка менее 4 часов прогулом не являются.',
+    steps: [
+      { title: 'Применить другое дисциплинарное взыскание', detail: 'За опоздание возможны замечание или выговор по ст. 192 ТК РФ — при соблюдении той же процедуры (объяснения, сроки, приказ).', deadline: '—' },
+      { title: 'Если нарушения систематические — фиксировать каждое', detail: 'Однократное опоздание ≠ основание увольнения. Но при наличии уже наложенного непогашенного взыскания возможно увольнение по п. 5 ч. 1 ст. 81 за неоднократное неисполнение.', deadline: '—' },
+    ],
+    documents: [
+      { name: 'Акт об отсутствии (фиксация опоздания)', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Требование о даче объяснений', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Приказ о замечании или выговоре', meta: 'Шаблон', type: 'DOCX' },
+    ],
+    risks: [
+      'Увольнение за прогул при отсутствии менее 4 часов = автоматическое восстановление работника судом.',
+      'Грубое нарушение сроков и формальностей при применении любого взыскания — основание отмены.',
+    ]
+  },
+  result_absence_valid: {
+    type: 'result',
+    status: 'danger',
+    statusLabel: 'Увольнение неправомерно',
+    title: 'Уважительная причина исключает прогул',
+    article: 'пп. «а» п. 6 ч. 1 ст. 81 ТК РФ',
+    intro: 'Прогулом является отсутствие БЕЗ уважительных причин. Если работник представил подтверждение (больничный, повестка в суд, документы о ЧП, посещение врача в экстренной ситуации) — увольнение по этому основанию невозможно.',
+    steps: [
+      { title: 'Принять и зарегистрировать подтверждающий документ', detail: 'Больничный лист (электронный или бумажный) — оплачивается в общем порядке. Повестка — оформляется как уважительная неявка.', deadline: 'В день предоставления' },
+      { title: 'Скорректировать табель учёта', detail: 'Заменить «НН» на соответствующий код («Б» — больничный, «Г» — выполнение государственных обязанностей и т.п.).', deadline: 'В день получения подтверждения' },
+      { title: 'Если ранее уже издан приказ о взыскании — отменить', detail: 'Если за это отсутствие уже применено взыскание (выговор, замечание) — необходимо отменить приказ.', deadline: 'Срочно' },
+    ],
+    documents: [
+      { name: 'Приказ об отмене ранее наложенного взыскания', meta: 'Если применимо', type: 'DOCX' },
+    ],
+    risks: [
+      'Игнорирование подтверждающих документов и продолжение процедуры увольнения = почти гарантированный проигрыш в суде.',
+      'Сокрытие работником больничного — основание для применения взыскания по другому основанию (но не за прогул).',
+    ]
+  },
+  result_absence_need_check: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Сначала установите причину',
+    title: 'Невозможно уволить, пока не выяснена причина',
+    article: 'ст. 193 ТК РФ',
+    intro: 'Закон обязывает работодателя до применения взыскания выяснить причину поведения работника. Увольнение «заочно», без получения объяснений — грубейшее нарушение.',
+    steps: [
+      { title: 'Связаться с работником', detail: 'Звонок, SMS, e-mail, мессенджеры — фиксируется попытка контакта.', deadline: 'В день отсутствия' },
+      { title: 'Направить требование о даче объяснений', detail: 'Заказным письмом с уведомлением о вручении по адресу регистрации работника, если работник не выходит на связь.', deadline: 'В течение 1–3 дней' },
+      { title: 'Дождаться ответа или истечения срока', detail: '2 рабочих дня на дачу объяснений с момента вручения требования (ст. 193 ТК РФ).', deadline: '—' },
+      { title: 'После выяснения причины — пройти диагностику повторно', detail: 'Если причина неуважительная — переходить к процедуре увольнения. Если уважительная — увольнение невозможно.', deadline: '—' },
+    ],
+    documents: [
+      { name: 'Акт об отсутствии (предварительная фиксация)', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Требование о предоставлении объяснений (почтой)', meta: 'Шаблон письма', type: 'DOCX' },
+    ],
+    risks: [
+      'Увольнение работника, находящегося на больничном (даже если работодатель не знал) = автоматическое восстановление.',
+      'Срок для применения взыскания — 1 месяц со дня обнаружения проступка. Болезнь и отпуск работника продлевают этот срок.',
+    ]
+  },
+  result_absence_no_proof: {
+    type: 'result',
+    status: 'danger',
+    statusLabel: 'Недостаточно доказательств',
+    title: 'Без документальной фиксации увольнение оспорят',
+    article: 'ст. 56 ГПК РФ, ст. 193 ТК РФ',
+    intro: 'Бремя доказывания законности увольнения в суде лежит на работодателе. Без актов, докладных, табеля — невозможно доказать сам факт прогула.',
+    steps: [
+      { title: 'Восстановить документальную базу (если возможно)', detail: 'Составить акт «задним числом» — НЕ допустимо. Возможно только если фактически документ был, но не оформлен надлежаще.', deadline: '—' },
+      { title: 'Зафиксировать текущее отсутствие правильно', detail: 'Если прогулы продолжаются — оформлять каждый день с актом и свидетелями.', deadline: 'Каждый день' },
+      { title: 'Альтернативы', detail: 'Рассмотреть увольнение по соглашению сторон или дождаться повторного нарушения для корректной процедуры.', deadline: '—' },
+    ],
+    documents: [
+      { name: 'Шаблон акта об отсутствии (для будущего)', meta: 'Образец', type: 'DOCX' },
+      { name: 'Шаблон табеля учёта (правила заполнения)', meta: 'Памятка', type: 'PDF' },
+    ],
+    risks: [
+      'Подделка документов (оформление актов «задним числом») = уголовная ответственность по ст. 327 УК РФ.',
+      'Без актов суд считает факт прогула недоказанным — работник восстанавливается.',
+    ]
+  },
+  result_absence_need_explain: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Не хватает одного этапа',
+    title: 'Сначала запросите письменные объяснения',
+    article: 'ст. 193 ТК РФ',
+    intro: 'У вас есть все доказательства прогула, но не выполнено ключевое процедурное требование — запрос объяснений. Без этого шага суд отменит приказ независимо от вины работника.',
+    steps: [
+      { title: 'Подготовить и вручить требование о даче объяснений', detail: 'В письменной форме. Вручить под подпись с указанием даты получения.', deadline: 'Сегодня' },
+      { title: 'Предоставить работнику 2 рабочих дня', detail: 'Срок дачи объяснения отсчитывается со дня, следующего за днём вручения требования.', deadline: '2 рабочих дня' },
+      { title: 'Получить объяснение или составить акт об отказе', detail: 'Если работник не предоставил объяснений в срок — составляется акт за подписями 2+ свидетелей.', deadline: 'По истечении 2 дней' },
+      { title: 'Только после этого — продолжить процедуру увольнения', detail: 'Пройти диагностику повторно после получения объяснений.', deadline: '—' },
+    ],
+    documents: [
+      { name: 'Требование о предоставлении объяснений', meta: 'Шаблон', type: 'DOCX' },
+      { name: 'Акт об отказе от дачи объяснений', meta: 'Шаблон', type: 'DOCX' },
+    ],
+    risks: [
+      'Издание приказа об увольнении без запроса объяснений = автоматическое восстановление работника судом.',
+      'Не учитывается, насколько очевидно нарушение — формальная процедура обязательна всегда.',
+    ]
+  },
+  result_layoff_preview: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Сложная процедура',
+    title: 'Сокращение численности или штата',
+    article: 'п. 2 ч. 1 ст. 81 ТК РФ',
+    intro: 'Сокращение — одна из самых сложных процедур. Требует уведомления работника за 2 месяца, предложения вакансий, учёта преимущественного права, выплаты выходного пособия и сохранения заработка на период трудоустройства.',
+    steps: [
+      { title: 'Издать приказ о сокращении штата / численности', detail: 'Утвердить новое штатное расписание с указанием даты введения в действие (не ранее чем через 2 месяца).', deadline: 'За 2+ месяца' },
+      { title: 'Определить работников, подлежащих сокращению', detail: 'С учётом преимущественного права на оставление на работе (ст. 179 ТК РФ).', deadline: 'За 2 месяца' },
+      { title: 'Уведомить работников персонально под подпись', detail: 'Не менее чем за 2 месяца до увольнения. При отказе расписаться — акт.', deadline: 'За 2 месяца' },
+      { title: 'Уведомить службу занятости', detail: 'За 2 месяца (юрлица) или за 2 недели (ИП). Форма установлена.', deadline: 'За 2 месяца' },
+      { title: 'Предложить все имеющиеся вакансии', detail: 'Включая нижестоящие и нижеоплачиваемые, соответствующие квалификации. Повторять предложения по мере появления новых вакансий.', deadline: 'Весь срок' },
+      { title: 'Учесть гарантии для отдельных категорий', detail: 'Беременные, женщины с детьми до 3 лет, одинокие родители — увольнение по сокращению запрещено (ст. 261 ТК РФ).', deadline: '—' },
+      { title: 'В день увольнения — выплатить выходное пособие', detail: 'В размере среднего месячного заработка. Плюс сохранение заработка на 2-й и 3-й месяцы при определённых условиях.', deadline: 'День увольнения' },
+    ],
+    documents: [
+      { name: 'Шаблоны документов по сокращению', meta: 'Расширенный пакет', type: 'PDF' },
+      { name: 'Памятка «Сокращение пошагово»', meta: 'Чек-лист', type: 'PDF' },
+    ],
+    risks: [
+      'ВНИМАНИЕ: Данный раздел в MVP представлен в обзорном формате. Полная диагностическая ветвь — в roadmap проекта.',
+      'Сокращение признаётся мнимым, если фактически должность сохраняется (просто переименована). Суды восстанавливают работников.',
+      'Нарушение 2-месячного срока уведомления = недействительность всей процедуры.',
+    ]
+  },
+  result_repeated_preview: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Требуется проработка предыдущих взысканий',
+    title: 'Увольнение за неоднократное неисполнение обязанностей',
+    article: 'п. 5 ч. 1 ст. 81 ТК РФ',
+    intro: 'Применяется только если у работника есть непогашенное (действующее) дисциплинарное взыскание (замечание или выговор) и совершено новое нарушение. Каждое взыскание должно быть оформлено по правилам ст. 193 ТК РФ.',
+    steps: [
+      { title: 'Проверить наличие непогашенного взыскания', detail: 'Взыскание погашается через 1 год, если новых не было, либо досрочно по приказу. Без действующего взыскания применение п. 5 невозможно.', deadline: '—' },
+      { title: 'Оформить новое нарушение по полной процедуре', detail: 'Акт + докладная + объяснение + соблюдение сроков ст. 193.', deadline: '—' },
+      { title: 'Учесть соразмерность взыскания', detail: 'Увольнение — крайняя мера. Суд может посчитать несоразмерной (Постановление Пленума ВС № 2 от 17.03.2004).', deadline: '—' },
+    ],
+    documents: [
+      { name: 'Памятка «Дисциплинарные взыскания»', meta: 'Расширенный обзор', type: 'PDF' },
+    ],
+    risks: [
+      'ВНИМАНИЕ: Данный раздел в MVP представлен в обзорном формате. Полная ветвь — в roadmap проекта.',
+      'Нарушение процедуры по любому из предыдущих взысканий = невозможность применения п. 5.',
+      'Аналогичность нарушений не требуется. Но суды оценивают тяжесть проступка и обстоятельства.',
+    ]
+  },
+  result_alcohol_preview: {
+    type: 'result',
+    status: 'warn',
+    statusLabel: 'Требуется медицинское освидетельствование',
+    title: 'Появление на работе в состоянии опьянения',
+    article: 'пп. «б» п. 6 ч. 1 ст. 81 ТК РФ',
+    intro: 'Применяется при появлении работника в рабочее время на территории работодателя в состоянии алкогольного, наркотического или иного токсического опьянения. Факт опьянения должен быть надлежащим образом доказан.',
+    steps: [
+      { title: 'Зафиксировать состояние работника актом', detail: 'Акт за подписями 2+ свидетелей с описанием признаков (запах, нарушение координации, речи).', deadline: 'Немедленно' },
+      { title: 'Направить на медицинское освидетельствование', detail: 'Единственный надёжный способ доказывания. Отказ работника фиксируется актом.', deadline: 'В тот же день' },
+      { title: 'Отстранить от работы', detail: 'Обязательно по ст. 76 ТК РФ. Без оплаты за период отстранения.', deadline: 'Немедленно' },
+      { title: 'Далее — стандартная процедура взыскания', detail: 'Объяснения, сроки, приказ — как для прогула.', deadline: '—' },
+    ],
+    documents: [
+      { name: 'Памятка «Опьянение на работе»', meta: 'Расширенный обзор', type: 'PDF' },
+    ],
+    risks: [
+      'ВНИМАНИЕ: Данный раздел в MVP представлен в обзорном формате. Полная ветвь — в roadmap проекта.',
+      'Без медицинского заключения шансы доказать опьянение в суде — низкие. Свидетельские показания + акт — слабая база.',
+      'Запах алкоголя сам по себе не доказывает опьянение (может быть от использования лекарств).',
+    ]
+  },
+};
+
+// ====================== ЛОГИКА ======================
+let state = { current: 'start', history: [] };
+
+function renderQuestion(id) {
+  const node = tree[id];
+  if (!node) return;
+  
+  if (node.type === 'result') {
+    renderResult(node);
+    return;
+  }
+  
+  const area = document.getElementById('question-area');
+  document.getElementById('progress').style.width = (node.progress || 0) + '%';
+  document.getElementById('btn-back').disabled = state.history.length === 0;
+  
+  let html = `
+    <div class="q-counter">${node.counter}</div>
+    <h2 class="q-title">${node.title}</h2>
+    ${node.help ? `<p class="q-help">${node.help}</p>` : ''}
+    <div class="q-options">
+  `;
+  
+  node.options.forEach(opt => {
+    html += `
+      <button class="q-option" onclick="selectOption('${opt.next}')">
+        ${opt.text}
+        ${opt.hint ? `<span class="option-hint">${opt.hint}</span>` : ''}
+      </button>
+    `;
+  });
+  
+  html += `</div>`;
+  area.innerHTML = html;
+}
+
+function renderResult(node) {
+  document.getElementById('progress').style.width = '100%';
+  const area = document.getElementById('question-area');
+  
+  let html = `
+    <div class="result-header ${node.status}">
+      <div class="result-status">${node.statusLabel}</div>
+      <div class="result-title">${node.title}</div>
+      <div class="result-article">${node.article}</div>
+    </div>
+    <div class="result-section">
+      <p style="margin-bottom: 16px; font-size: 15px; line-height: 1.7;">${node.intro}</p>
+    </div>
+  `;
+  
+  if (node.steps && node.steps.length) {
+    html += `
+      <div class="result-section">
+        <h3>Алгоритм действий</h3>
+        <ol class="checklist">
+    `;
+    node.steps.forEach((step, idx) => {
+      html += `
+        <li>
+          <div class="step-num">${idx + 1}</div>
+          <div class="step-content">
+            <div class="step-title">${step.title}</div>
+            <div class="step-detail">${step.detail}</div>
+            ${step.deadline && step.deadline !== '—' ? `<span class="step-deadline">⏱ ${step.deadline}</span>` : ''}
+          </div>
+        </li>
+      `;
+    });
+    html += `</ol></div>`;
+  }
+  
+  if (node.documents && node.documents.length) {
+    html += `
+      <div class="result-section">
+        <h3>Пакет документов</h3>
+        <div class="docs-grid">
+    `;
+    node.documents.forEach(doc => {
+      html += `
+        <a href="#" class="doc-card" onclick="downloadDoc('${doc.name}'); return false;">
+          <div class="doc-icon">${doc.type}</div>
+          <div class="doc-info">
+            <div class="doc-name">${doc.name}</div>
+            <div class="doc-meta">${doc.meta}</div>
+          </div>
+        </a>
+      `;
+    });
+    html += `</div></div>`;
+  }
+  
+  if (node.risks && node.risks.length) {
+    html += `
+      <div class="result-section">
+        <div class="risks">
+          <h4>Правовые риски и важные нюансы</h4>
+          <ul>
+            ${node.risks.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+  
+  html += `
+    <div class="result-actions">
+      <button class="btn btn-outline" onclick="restart()">Новая диагностика</button>
+      <button class="btn" onclick="window.print()">Сохранить как PDF</button>
+    </div>
+    <div class="disclaimer">
+      <strong>Дисклеймер:</strong> Сервис «HR-Compliance» носит информационный и образовательный характер, не является юридической помощью в смысле ФЗ «Об адвокатской деятельности и адвокатуре в Российской Федерации». Окончательное решение принимает работодатель. Для сложных и спорных ситуаций рекомендуется консультация с практикующим юристом по трудовому праву. Полученный результат основан на данных, введённых пользователем, и может не отражать всех обстоятельств конкретного дела.
+    </div>
+  `;
+  
+  area.innerHTML = html;
+}
+
+function selectOption(nextId) {
+  state.history.push(state.current);
+  state.current = nextId;
+  renderQuestion(nextId);
+  document.querySelector('.diag-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function goBack() {
+  if (state.history.length === 0) return;
+  state.current = state.history.pop();
+  renderQuestion(state.current);
+}
+
+function restart() {
+  state = { current: 'start', history: [] };
+  renderQuestion('start');
+  document.querySelector('.diag-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function downloadDoc(name) {
+  alert(`📄 Скачать: "${name}"\n\nВ полной версии MVP документ будет автоматически сгенерирован на основе введённых данных и предоставлен для скачивания в формате DOCX/PDF.\n\nВ учебном прототипе документы доступны в папке /templates проекта.`);
+}
+
+// ====================== БАЗА ЗНАНИЙ ======================
+const articles = {
+  art1: {
+    title: 'Увольнение по собственному желанию (ст. 80 ТК РФ)',
+    body: `
+      <h3>Основание</h3>
+      <p>Работник имеет право расторгнуть трудовой договор, предупредив работодателя в письменной форме не позднее чем за две недели (если иной срок не установлен ТК РФ или иным федеральным законом).</p>
+      <h3>Срок предупреждения — исключения</h3>
+      <ul>
+        <li>3 календарных дня — на испытательном сроке (ст. 71 ТК РФ)</li>
+        <li>1 месяц — для руководителя организации (ст. 280 ТК РФ)</li>
+        <li>3 календарных дня — для сезонных работников и при срочном договоре до 2 месяцев</li>
+      </ul>
+      <h3>Форма заявления</h3>
+      <p>Свободная письменная форма на имя руководителя. Обязательные элементы: ФИО работника и должность, ФИО руководителя, формулировка просьбы об увольнении, желаемая дата, подпись, дата подачи.</p>
+      <h3>Право на отзыв</h3>
+      <p>До истечения срока предупреждения работник вправе в любое время отозвать своё заявление. Увольнение в этом случае не производится, за исключением случая, когда на его место приглашён в письменной форме другой работник, которому в соответствии с ТК РФ не может быть отказано в заключении трудового договора.</p>
+      <h3>Окончание срока без оформления увольнения</h3>
+      <p>Если по истечении срока предупреждения трудовой договор не был расторгнут и работник не настаивает на увольнении, действие трудового договора продолжается.</p>
+    `
+  },
+  art2: {
+    title: 'Увольнение за прогул (пп. «а» п. 6 ч. 1 ст. 81 ТК РФ)',
+    body: `
+      <h3>Что считается прогулом</h3>
+      <p>Прогул — отсутствие на рабочем месте без уважительных причин в течение всего рабочего дня (смены) независимо от его (её) продолжительности, а также отсутствие на рабочем месте без уважительных причин более четырёх часов подряд в течение рабочего дня (смены).</p>
+      <h3>Уважительные причины (примеры)</h3>
+      <ul>
+        <li>Болезнь работника, подтверждённая больничным листом</li>
+        <li>Вызов по повестке в суд, военкомат, следственные органы</li>
+        <li>Чрезвычайные ситуации (стихийное бедствие, ДТП с пострадавшими и т.п.)</li>
+        <li>Отсутствие на работе из-за невыплаты зарплаты более 15 дней (ст. 142 ТК РФ — после письменного уведомления работодателя)</li>
+      </ul>
+      <h3>Обязательная процедура (ст. 192–193 ТК РФ)</h3>
+      <ol>
+        <li>Фиксация отсутствия актом за подписями 2+ свидетелей</li>
+        <li>Отметка в табеле учёта рабочего времени</li>
+        <li>Письменный запрос объяснений с работника</li>
+        <li>Срок дачи объяснений — 2 рабочих дня</li>
+        <li>При непредставлении — акт об отказе</li>
+        <li>Издание приказа в срок не позднее 1 месяца со дня обнаружения проступка</li>
+        <li>Ознакомление работника с приказом под подпись в течение 3 рабочих дней</li>
+      </ol>
+      <h3>Запрет увольнения за прогул</h3>
+      <p>Беременные женщины (ч. 1 ст. 261 ТК РФ) — увольнение за прогул запрещено.</p>
+    `
+  },
+  art3: {
+    title: 'Расторжение по соглашению сторон (ст. 78 ТК РФ)',
+    body: `
+      <h3>Суть основания</h3>
+      <p>Трудовой договор может быть в любое время расторгнут по соглашению сторон трудового договора (ст. 78 ТК РФ). Это самый универсальный и безопасный для работодателя способ прекращения трудовых отношений.</p>
+      <h3>Преимущества для работодателя</h3>
+      <ul>
+        <li>Оспорить такое увольнение в суде крайне сложно — работник добровольно подписал соглашение</li>
+        <li>Можно установить любую дату увольнения, в том числе в день подписания</li>
+        <li>Не требуются основания (как при ст. 81) или процедурные сроки (как при ст. 80)</li>
+        <li>Прерывает течение всех уведомительных сроков</li>
+      </ul>
+      <h3>Форма соглашения</h3>
+      <p>Письменная, в двух экземплярах. Один экземпляр — работнику под подпись о получении, второй — в личное дело. Минимальные элементы: реквизиты трудового договора, основание (соглашение сторон, п. 1 ч. 1 ст. 77 ТК), дата увольнения, размер компенсации (если предусмотрена), оговорка об отсутствии взаимных претензий, подписи.</p>
+      <h3>Компенсация</h3>
+      <p>Не обязательна, но часто используется как стимул к подписанию. Размер устанавливается сторонами. Налогообложение: НДФЛ и взносы не удерживаются в части, не превышающей 3-кратный (для Крайнего Севера — 6-кратный) среднемесячный заработок (ст. 217 НК РФ, ст. 422 НК РФ).</p>
+      <h3>Особенности для отдельных категорий</h3>
+      <p>Беременная работница вправе отозвать своё согласие на расторжение, если узнала о беременности после подписания соглашения (Определение ВС РФ № 18-КГ16-45). Подобная судебная практика — фактор риска при расторжении с беременными.</p>
+    `
+  },
+  art4: {
+    title: 'Общий порядок оформления увольнения (ст. 84.1 ТК РФ)',
+    body: `
+      <h3>Обязательные действия в день увольнения</h3>
+      <ol>
+        <li><strong>Издание приказа о прекращении трудового договора.</strong> Унифицированная форма Т-8 (для одного работника) или Т-8а (для группы). С приказом работник должен быть ознакомлен под подпись. По требованию выдаётся надлежаще заверенная копия.</li>
+        <li><strong>Внесение записи в трудовую книжку</strong> (если ведётся на бумажном носителе) или формирование сведений в форме СТД-Р (если работник перешёл на электронную трудовую). Формулировка строго по ТК РФ — со ссылкой на основание и норму закона.</li>
+        <li><strong>Окончательный расчёт</strong> (ст. 140 ТК РФ): заработная плата за отработанное время, компенсация за неиспользованный отпуск, иные суммы, причитающиеся работнику.</li>
+        <li><strong>Выдача документов:</strong> трудовая книжка или СТД-Р, справка о доходах и суммах налога, справка о сумме заработка для расчёта пособий (форма 182н), форма СЗВ-СТАЖ, расчётный листок.</li>
+      </ol>
+      <h3>Если работник отсутствует</h3>
+      <p>Если в день увольнения работник не работал или отсутствовал — расчёт производится не позднее следующего дня после предъявления требования. Трудовая книжка направляется по почте при наличии письменного согласия работника, либо хранится у работодателя до получения.</p>
+      <h3>Отказ от ознакомления / получения</h3>
+      <p>В случае отказа работника от ознакомления с приказом или от получения трудовой книжки составляется соответствующий акт за подписями свидетелей.</p>
+    `
+  },
+  art5: {
+    title: 'Ответственность работодателя (ст. 5.27 КоАП РФ)',
+    body: `
+      <h3>Состав правонарушения</h3>
+      <p>Нарушение трудового законодательства и иных нормативных правовых актов, содержащих нормы трудового права.</p>
+      <h3>Размер штрафов (общий состав)</h3>
+      <ul>
+        <li>На должностных лиц: предупреждение или штраф 1 000 — 5 000 ₽</li>
+        <li>На лиц, осуществляющих предпринимательскую деятельность без образования юридического лица (ИП): штраф 1 000 — 5 000 ₽</li>
+        <li>На юридических лиц: штраф 30 000 — 50 000 ₽</li>
+      </ul>
+      <h3>Повторное нарушение</h3>
+      <ul>
+        <li>На должностных лиц: штраф 10 000 — 20 000 ₽ или дисквалификация на 1–3 года</li>
+        <li>На ИП: штраф 10 000 — 20 000 ₽</li>
+        <li>На юридических лиц: штраф 50 000 — 70 000 ₽</li>
+      </ul>
+      <h3>Специальные составы (повышенная ответственность)</h3>
+      <p>Уклонение от оформления трудового договора, подмена трудового договора гражданско-правовым: штрафы до 100 000 ₽ на юрлиц (ч. 4 ст. 5.27 КоАП). Невыплата зарплаты в срок: ч. 6 ст. 5.27 КоАП — до 50 000 ₽; ст. 145.1 УК РФ — при наличии корыстного мотива и сроке свыше 2 месяцев.</p>
+      <h3>Дополнительные последствия незаконного увольнения</h3>
+      <ul>
+        <li>Восстановление работника на работе (ст. 394 ТК РФ)</li>
+        <li>Оплата вынужденного прогула за весь период со дня увольнения по день восстановления</li>
+        <li>Компенсация морального вреда (от 5 000 до 100 000 ₽ и более — по практике судов)</li>
+        <li>Возмещение судебных расходов работника</li>
+      </ul>
+    `
+  },
+  art6: {
+    title: 'Сроки обращения работника в суд (ст. 392 ТК РФ)',
+    body: `
+      <h3>Общие сроки</h3>
+      <ul>
+        <li><strong>По спорам об увольнении:</strong> 1 месяц со дня вручения работнику копии приказа об увольнении либо со дня выдачи трудовой книжки/СТД-Р</li>
+        <li><strong>По спорам о невыплате заработной платы:</strong> 1 год со дня установленного срока выплаты</li>
+        <li><strong>Иные индивидуальные трудовые споры:</strong> 3 месяца со дня, когда работник узнал или должен был узнать о нарушении своего права</li>
+      </ul>
+      <h3>Восстановление пропущенного срока</h3>
+      <p>При пропуске сроков по уважительным причинам они могут быть восстановлены судом. Уважительные причины (по практике ВС РФ): болезнь работника, нахождение в командировке, невозможность обращения в суд вследствие непреодолимой силы, необходимость ухода за тяжелобольным членом семьи и т.п.</p>
+      <h3>Значение для работодателя</h3>
+      <p>Если работник пропустил месячный срок и работодатель заявит о пропуске в суде — это самостоятельное основание для отказа в иске (без рассмотрения по существу). Однако суд проверяет наличие уважительных причин по собственной инициативе.</p>
+      <h3>Госпошлина</h3>
+      <p>Работники освобождены от уплаты госпошлины по трудовым спорам (ст. 393 ТК РФ, ст. 333.36 НК РФ).</p>
+    `
+  },
+};
+
+function openArticle(id) {
+  const a = articles[id];
+  if (!a) return;
+  document.getElementById('modal-content').innerHTML = `<h2>${a.title}</h2>${a.body}`;
+  document.getElementById('modal').classList.add('active');
+}
+
+// ====================== ПРАВОВЫЕ ДОКУМЕНТЫ ======================
+const legal = {
+  privacy: {
+    title: 'Политика обработки персональных данных',
+    body: `
+      <p><strong>Версия от 19.05.2026.</strong> Действует на сайте hr-compliance.ru (учебный проект КФУ).</p>
+      <h3>1. Общие положения</h3>
+      <p>Настоящая Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению их безопасности на сайте «HR-Compliance».</p>
+      <h3>2. Оператор персональных данных</h3>
+      <p>Оператор — учебная команда проекта «HR-Compliance», созданная в рамках курса «Цифровая юриспруденция» Казанского федерального университета. Контакт: hr-compliance@kpfu.ru</p>
+      <h3>3. Категории субъектов и состав данных</h3>
+      <p>Обрабатываются персональные данные пользователей сайта в следующем составе:</p>
+      <ul>
+        <li>Имя (по желанию пользователя)</li>
+        <li>Адрес электронной почты (по желанию пользователя при обращении)</li>
+        <li>Содержание обращения / введённые в диагностическую форму данные</li>
+        <li>Технические данные: IP-адрес, тип браузера, файлы cookies, сведения о посещённых страницах</li>
+      </ul>
+      <h3>4. Правовые основания обработки</h3>
+      <ul>
+        <li>Согласие субъекта персональных данных (п. 1 ч. 1 ст. 6 152-ФЗ)</li>
+        <li>Достижение целей, предусмотренных международным договором РФ или законом</li>
+      </ul>
+      <h3>5. Цели обработки</h3>
+      <ul>
+        <li>Предоставление пользователю информационных и аналитических услуг сервиса</li>
+        <li>Обратная связь с пользователем по его обращению</li>
+        <li>Улучшение качества сервиса, анализ статистики посещений</li>
+      </ul>
+      <h3>6. Сроки обработки и хранения</h3>
+      <p>Персональные данные обрабатываются в течение срока, необходимого для достижения целей обработки, но не более 30 календарных дней с момента предоставления, если иное не предусмотрено законодательством. По истечении срока данные удаляются.</p>
+      <h3>7. Меры защиты данных</h3>
+      <ul>
+        <li>Использование шифрования соединения (SSL/TLS)</li>
+        <li>Хранение данных на серверах, расположенных на территории Российской Федерации (ч. 5 ст. 18 152-ФЗ)</li>
+        <li>Ограничение доступа к данным членами команды проекта</li>
+        <li>Регулярное удаление данных по истечении сроков обработки</li>
+      </ul>
+      <h3>8. Передача данных третьим лицам</h3>
+      <p>Оператор не передаёт персональные данные третьим лицам, за исключением случаев, прямо предусмотренных законодательством Российской Федерации.</p>
+      <h3>9. Права субъекта персональных данных</h3>
+      <p>Пользователь вправе: получать сведения об обработке своих данных, требовать уточнения, блокирования или уничтожения данных, отозвать согласие на обработку. Для реализации прав направить обращение на hr-compliance@kpfu.ru.</p>
+      <h3>10. Изменение Политики</h3>
+      <p>Оператор вправе изменять настоящую Политику с публикацией новой редакции на сайте.</p>
+    `
+  },
+  consent: {
+    title: 'Согласие на обработку персональных данных',
+    body: `
+      <p>Отмечая чекбокс «Я даю согласие на обработку персональных данных» при отправке формы обратной связи или диагностической формы на сайте «HR-Compliance», пользователь подтверждает следующее:</p>
+      <h3>Согласие</h3>
+      <p>Я, пользователь сайта «HR-Compliance», в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» свободно, своей волей и в своём интересе даю согласие оператору — учебной команде проекта «HR-Compliance» (КФУ) — на обработку следующих персональных данных:</p>
+      <ul>
+        <li>Имя (если указано)</li>
+        <li>Адрес электронной почты</li>
+        <li>Содержание обращения, введённые в диагностическую форму данные</li>
+      </ul>
+      <h3>Перечень действий с данными</h3>
+      <p>Сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача (только в случаях, предусмотренных законом), блокирование, удаление, уничтожение.</p>
+      <h3>Цели обработки</h3>
+      <p>Предоставление информационных услуг сервиса «HR-Compliance», обратная связь с пользователем, анализ статистики использования.</p>
+      <h3>Срок действия согласия</h3>
+      <p>30 календарных дней с момента предоставления, после чего данные удаляются. Согласие может быть отозвано в любой момент путём направления соответствующего обращения на hr-compliance@kpfu.ru.</p>
+      <h3>Подтверждаю</h3>
+      <p>Что ознакомлен с Политикой обработки персональных данных, опубликованной на сайте.</p>
+    `
+  },
+  terms: {
+    title: 'Пользовательское соглашение',
+    body: `
+      <h3>1. Общие положения</h3>
+      <p>Настоящее Пользовательское соглашение регулирует отношения между учебной командой проекта «HR-Compliance», созданной в рамках курса «Цифровая юриспруденция» Казанского федерального университета (далее — «Администрация»), и любым пользователем сайта «HR-Compliance» (далее — «Пользователь»).</p>
+      <h3>2. Принятие условий</h3>
+      <p>Использование сайта означает безоговорочное согласие Пользователя с условиями настоящего Соглашения. В случае несогласия Пользователь обязан прекратить использование сайта.</p>
+      <h3>3. Предмет Соглашения</h3>
+      <p>Сайт «HR-Compliance» предоставляет Пользователю возможность бесплатно использовать информационно-аналитический сервис, включая:</p>
+      <ul>
+        <li>Диагностический инструмент для определения подходящего основания увольнения по ТК РФ</li>
+        <li>Базу справочных материалов по трудовому законодательству</li>
+        <li>Образцы и шаблоны кадровых документов</li>
+      </ul>
+      <h3>4. Характер сервиса — критически важно</h3>
+      <p><strong>Сайт носит исключительно информационный и образовательный характер. Сервис не является:</strong></p>
+      <ul>
+        <li>Юридической помощью в смысле Федерального закона от 31.05.2002 № 63-ФЗ «Об адвокатской деятельности и адвокатуре в Российской Федерации»</li>
+        <li>Профессиональной юридической консультацией</li>
+        <li>Гарантией исхода трудового спора в суде</li>
+      </ul>
+      <p>Результаты диагностики и предоставленные шаблоны являются ориентирами и требуют адаптации под конкретные обстоятельства. Окончательное решение о порядке оформления увольнения принимается Пользователем самостоятельно. Для сложных и спорных ситуаций настоятельно рекомендуется обращение к практикующему юристу или адвокату.</p>
+      <h3>5. Ограничение ответственности</h3>
+      <p>Администрация не несёт ответственности за:</p>
+      <ul>
+        <li>Любые прямые или косвенные убытки, возникшие у Пользователя вследствие использования материалов сайта</li>
+        <li>Решения, принятые Пользователем на основании результатов диагностики</li>
+        <li>Несоответствие предоставленных шаблонов конкретным обстоятельствам Пользователя</li>
+        <li>Возможные изменения трудового законодательства, не отражённые в материалах сайта</li>
+        <li>Технические сбои в работе сайта</li>
+      </ul>
+      <h3>6. Интеллектуальная собственность</h3>
+      <p>Все материалы сайта (тексты, шаблоны, графика, программный код) являются объектами интеллектуальной собственности Администрации и предоставляются Пользователю для личного некоммерческого использования.</p>
+      <h3>7. Обработка персональных данных</h3>
+      <p>Порядок обработки персональных данных Пользователя регулируется отдельной Политикой обработки персональных данных, размещённой на сайте.</p>
+      <h3>8. Изменения Соглашения</h3>
+      <p>Администрация вправе вносить изменения в настоящее Соглашение в одностороннем порядке. Изменения вступают в силу с момента публикации на сайте.</p>
+      <h3>9. Заключительные положения</h3>
+      <p>Все споры подлежат разрешению в соответствии с действующим законодательством Российской Федерации.</p>
+    `
+  },
+  disclaimer: {
+    title: 'Дисклеймер',
+    body: `
+      <p><strong>Сервис «HR-Compliance» носит информационный и образовательный характер.</strong></p>
+      <h3>Что это значит</h3>
+      <ul>
+        <li>Сервис создан в учебных целях в рамках курса «Цифровая юриспруденция» Казанского федерального университета</li>
+        <li>Сервис не оказывает юридических услуг и не заменяет консультацию практикующего юриста или адвоката</li>
+        <li>Результаты диагностики основаны на введённых пользователем данных и могут не учитывать все обстоятельства конкретной ситуации</li>
+        <li>Шаблоны документов требуют адаптации под конкретные обстоятельства пользователя</li>
+        <li>Информация на сайте актуальна на момент публикации, но трудовое законодательство периодически изменяется</li>
+      </ul>
+      <h3>Когда обязательно обратиться к юристу</h3>
+      <ul>
+        <li>Увольнение работника, имеющего особый правовой статус (беременная, многодетный родитель, инвалид, лицо предпенсионного возраста, член профсоюза)</li>
+        <li>Увольнение по основаниям, связанным с виной работника (ст. 81 ТК РФ, пп. 5, 6, 7, 11)</li>
+        <li>Массовое сокращение штата</li>
+        <li>Конфликтная ситуация с работником, угроза обращения в ГИТ или суд</li>
+        <li>Любая ситуация, в которой пользователь не уверен в правомерности своих действий</li>
+      </ul>
+      <h3>Использование шаблонов</h3>
+      <p>Все шаблоны документов на сайте являются типовыми и требуют адаптации. Перед применением проверьте: соответствие реквизитов вашей организации, корректность дат, актуальность нормативных ссылок, полноту описания обстоятельств. Администрация сайта не несёт ответственности за последствия применения шаблонов без надлежащей адаптации.</p>
+      <p style="margin-top: 20px; font-style: italic; color: var(--text-muted);">Используя сервис, вы подтверждаете, что ознакомились с настоящим дисклеймером и принимаете его условия.</p>
+    `
+  },
+};
+
+function openLegal(id) {
+  const l = legal[id];
+  if (!l) return;
+  document.getElementById('modal-content').innerHTML = `<h2>${l.title}</h2>${l.body}`;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal')) closeModal();
+});
+
+// Запуск
+renderQuestion('start');
+
+// Сглаженный scroll по якорям
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
